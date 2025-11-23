@@ -179,15 +179,10 @@ L'interface utilise le thème **Materia** de Bootswatch pour un design moderne e
 
 
 ## 👨‍💻 Auteur
-
-**Votre Nom**
-- GitHub: [@MEHDILAGHRISSI](https://github.com/MEHDILAGHRISSI)
-- Email: laghrissi.mehdi@etu.uae.ac.ma
+- ERRAOUDI Abdessamad
+- Email: erraoudi.abdessamad@etu.uae.ac.ma
 
 
- ---
-## 🏫 Contexte
 
-Projet développé dans le cadre d'un mini-atelier Spring Boot à la Faculté des Sciences et Techniques de Tanger (FSTT).
 
 

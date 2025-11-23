@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Absences de l'étudiant</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/materia/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body { background: #eceff1; }
+        .navbar-custom {
+            background: #FF9800;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .content-wrapper {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-top: 30px;
+        }
+        .student-card {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .student-card h1 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+        .table thead {
+            background: #FFF3E0;
+            color: #E65100;
+        }
+        .badge-justified {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+        .btn-back {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-custom navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/}">
+            <i class="fas fa-graduation-cap"></i> FSTT - Gestion Absences
+        </a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" th:href="@{/etudiants}">
+                <i class="fas fa-users"></i> Étudiants
+            </a>
+            <a class="nav-link" th:href="@{/absences}">
+                <i class="fas fa-calendar-times"></i> Absences
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="content-wrapper">
+        <!-- Carte étudiant -->
+        <div class="student-card">
+            <h1>
+                <i class="fas fa-user-clock"></i>
+                Absences de <span th:text="${etudiant.nom + ' ' + etudiant.prenom}"></span>
+            </h1>
+            <p class="mb-0 mt-2 opacity-90">
+                <i class="fas fa-id-card"></i> CNE: <span th:text="${etudiant.cne}"></span> |
+                <i class="fas fa-book"></i> Filière: <span th:text="${etudiant.filiere}"></span>
+            </p>
+        </div>
+
+        <!-- Boutons d'action -->
+        <div class="mb-4">
+            <a th:href="@{/etudiants}" class="btn btn-outline-secondary btn-back">
+                <i class="fas fa-arrow-left"></i> Retour aux étudiants
+            </a>
+            <a th:href="@{/absences/new}" class="btn btn-warning">
+                <i class="fas fa-plus-circle"></i> Ajouter une absence
+            </a>
+        </div>
+
+        <!-- Message si aucune absence -->
+        <div th:if="${absences.isEmpty()}" class="alert alert-info d-flex align-items-center">
+            <i class="fas fa-info-circle fs-4 me-3"></i>
+            <div>
+                <strong>Aucune absence enregistrée</strong><br>
+                <small>Cet étudiant n'a pas encore d'absences dans le système.</small>
+            </div>
+        </div>
+
+        <!-- Tableau des absences -->
+        <div th:if="${!absences.isEmpty()}">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Matière</th>
+                        <th>Heures</th>
+                        <th>Justifiée</th>
+                        <th style="width: 180px;">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="a : ${absences}">
+                        <td>
+                            <i class="fas fa-calendar-day text-muted"></i>
+                            <span th:text="${#temporals.format(a.dateAbsence, 'dd/MM/yyyy')}"></span>
+                        </td>
+                        <td>
+                            <strong th:text="${a.matiere}"></strong>
+                        </td>
+                        <td>
+                            <span class="badge bg-secondary" th:text="${a.nbrHeures + 'h'}"></span>
+                        </td>
+                        <td>
+                                <span th:if="${a.justifiee}" class="badge bg-success badge-justified">
+                                    <i class="fas fa-check"></i> Oui
+                                </span>
+                            <span th:unless="${a.justifiee}" class="badge bg-danger badge-justified">
+                                    <i class="fas fa-times"></i> Non
+                                </span>
+                        </td>
+                        <td>
+                            <a th:href="@{/absences/edit/{id}(id=${a.id})}" class="btn btn-warning btn-sm">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a th:href="@{/absences/delete/{id}(id=${a.id})}" class="btn btn-danger btn-sm"
+                               onclick="return confirm('Supprimer cette absence ?')">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Statistiques -->
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="text-muted">Total absences</h5>
+                            <h2 class="text-primary" th:text="${absences.size()}"></h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

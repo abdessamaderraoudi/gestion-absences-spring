@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${etudiant.id == null} ? 'Nouvel étudiant' : 'Modifier étudiant'">Formulaire</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/materia/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body { background: #eceff1; }
+        .navbar-custom {
+            background: #4CAF50;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .content-wrapper {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-top: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .page-title {
+            color: #263238;
+            font-weight: 500;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #4CAF50;
+        }
+        .form-label {
+            font-weight: 500;
+            color: #455A64;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-custom navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/}">
+            <i class="fas fa-graduation-cap"></i> FSTT - Gestion Absences
+        </a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" th:href="@{/etudiants}">
+                <i class="fas fa-users"></i> Étudiants
+            </a>
+            <a class="nav-link" th:href="@{/absences}">
+                <i class="fas fa-calendar-times"></i> Absences
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="content-wrapper">
+        <h1 class="page-title" th:text="${etudiant.id == null} ? 'Ajouter un Étudiant' : 'Modifier l\'Étudiant'">
+            <i class="fas fa-user-plus text-success"></i>
+        </h1>
+
+        <!-- Bouton retour -->
+        <div class="mb-4">
+            <a th:href="@{/etudiants}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Retour à la liste
+            </a>
+        </div>
+
+        <!-- Formulaire -->
+        <form th:action="@{/etudiants}" th:object="${etudiant}" method="post">
+            <input type="hidden" th:field="*{id}"/>
+
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="fas fa-user"></i> Nom *
+                </label>
+                <input type="text" th:field="*{nom}" class="form-control form-control-lg" required
+                       placeholder="Entrez le nom"/>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="fas fa-user"></i> Prénom *
+                </label>
+                <input type="text" th:field="*{prenom}" class="form-control form-control-lg" required
+                       placeholder="Entrez le prénom"/>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="fas fa-id-card"></i> CNE
+                </label>
+                <input type="text" th:field="*{cne}" class="form-control form-control-lg"
+                       placeholder="Code National Étudiant"/>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="fas fa-book"></i> Filière
+                </label>
+                <input type="text" th:field="*{filiere}" class="form-control form-control-lg"
+                       placeholder="Ex: Génie Informatique"/>
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-success btn-lg">
+                    <i class="fas fa-save"></i> Enregistrer
+                </button>
+                <a th:href="@{/etudiants}" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-times"></i> Annuler
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

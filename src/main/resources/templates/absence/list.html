@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des absences</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/materia/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body { background: #eceff1; }
+        .navbar-custom {
+            background: #F44336;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .content-wrapper {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-top: 30px;
+        }
+        .page-title {
+            color: #263238;
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+        .btn-back {
+            margin-right: 10px;
+        }
+        .table thead {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+        .badge-justified {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-custom navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/}">
+            <i class="fas fa-graduation-cap"></i> FSTT - Gestion Absences
+        </a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" th:href="@{/etudiants}">
+                <i class="fas fa-users"></i> Étudiants
+            </a>
+            <a class="nav-link" th:href="@{/absences}">
+                <i class="fas fa-calendar-times"></i> Absences
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="content-wrapper">
+        <h1 class="page-title">
+            <i class="fas fa-calendar-times text-danger"></i> Toutes les Absences
+        </h1>
+
+        <!-- Boutons d'action -->
+        <div class="mb-4">
+            <a th:href="@{/}" class="btn btn-outline-secondary btn-back">
+                <i class="fas fa-home"></i> Accueil
+            </a>
+            <a th:href="@{/absences/new}" class="btn btn-danger">
+                <i class="fas fa-plus-circle"></i> Nouvelle Absence
+            </a>
+            <a th:href="@{/etudiants}" class="btn btn-info">
+                <i class="fas fa-users"></i> Voir Étudiants
+            </a>
+        </div>
+
+        <!-- Tableau -->
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Étudiant</th>
+                    <th>Date</th>
+                    <th>Matière</th>
+                    <th>Heures</th>
+                    <th>Justifiée</th>
+                    <th style="width: 180px;">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="a : ${absences}">
+                    <td th:text="${a.id}"></td>
+                    <td>
+                        <strong th:text="${a.etudiant.nom + ' ' + a.etudiant.prenom}"></strong>
+                    </td>
+                    <td th:text="${#temporals.format(a.dateAbsence, 'dd/MM/yyyy')}"></td>
+                    <td th:text="${a.matiere}"></td>
+                    <td>
+                        <span class="badge bg-secondary" th:text="${a.nbrHeures + 'h'}"></span>
+                    </td>
+                    <td>
+                            <span th:if="${a.justifiee}" class="badge bg-success badge-justified">
+                                <i class="fas fa-check"></i> Oui
+                            </span>
+                        <span th:unless="${a.justifiee}" class="badge bg-danger badge-justified">
+                                <i class="fas fa-times"></i> Non
+                            </span>
+                    </td>
+                    <td>
+                        <a th:href="@{/absences/edit/{id}(id=${a.id})}" class="btn btn-warning btn-sm">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a th:href="@{/absences/delete/{id}(id=${a.id})}" class="btn btn-danger btn-sm"
+                           onclick="return confirm('Supprimer cette absence ?')">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
